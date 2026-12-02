@@ -16,3 +16,5 @@ services:
       - "100.114.67.239:9078:9078"
     volumes:
       - /var/lib/multi-scrobbler/config:/config
+      # sources and clients; secrets come from the env file via [[VAR]] interpolation
+      - ./config.json:/config/config.json:ro

@@ -5,22 +5,23 @@ Runs as a single container with a sqlite database, fronted by dora.
 
 - Dashboard: <https://scrobble.orcachill.in> (built-in auth, user `admin`)
 - Internal: `100.114.67.239:9078` on Orkid's NetBird address
-- Data: `/var/lib/multi-scrobbler/config` (`ms.db`, `auth.secret`, `logs/`)
-- Config and credentials: `/etc/komodo/secrets/multi-scrobbler.env` (mode `600`, root)
+- Data: `/var/lib/multi-scrobbler/config` (`ms.db`, `auth.secret`, logs)
+- Sources and clients: `config.json` in this directory, mounted read-only at
+  `/config/config.json`
+- Secrets: `/etc/komodo/secrets/multi-scrobbler.env` (mode `600`, root)
 
 The container runs as `65532:65532` (the image default) and the data directory is
-owned by the same ids.
+owned by the same ids. `config.json` holds no secrets; it interpolates `[[VAR]]`
+values from the env file.
 
 ## Source
 
 Navidrome over the Subsonic API at `http://shamu.network.orcachill.in:4533`,
 authenticating as `max`. Navidrome answers with the OpenSubsonic Playback Report
-extension, so play position/state is accurate.
+extension, so play position and state are accurate.
 
-The Subsonic source has no user filter configured, so an admin login sees the
-now-playing of **every** Navidrome user and forwards all of it to Last.fm. To
-limit it to one account, move the source into an all-in-one `config.json` and set
-`data.usersAllow`, since `usersAllow` is not available as an env variable.
+`data.usersAllow` is `["max"]`, so only max's plays are scrobbled even though the
+admin login can see every user's now playing.
 
 Jellyfin is deliberately not configured; no music is played from there.
 
@@ -30,14 +31,14 @@ Jellyfin is deliberately not configured; no music is played from there.
 (`/home/max/server/data/cache/navidrome/config/navidrome.toml`). They are not
 picked up automatically because that file lives on shamu.
 
-The first time, the client has no session and shows as unauthenticated in the
-dashboard. Open its details page and use the auth link; it redirects through
-`https://scrobble.orcachill.in/lastfm/callback` and stores the session in `ms.db`.
+The client is authorized for user `orcachillin` and the session lives in
+`/var/lib/multi-scrobbler/config/currentCreds-lastfm-Last.fm.json`. If it ever
+needs re-auth, open the client in the dashboard and use the auth link; it
+redirects through `https://scrobble.orcachill.in/lastfm/callback`.
 
-Since December 1st 2026 Last.fm restricts API keys on free (non-Pro) accounts:
-scrobbling and now playing still work, but reading scrobble history does not.
-That disables Multi-Scrobbler's Last.fm-side duplicate check, so avoid pointing
-two things at the same account.
+The key can read scrobble history, so Last.fm-side duplicate checks work. Since
+December 1st 2026 free (non-Pro) Last.fm API keys can only scrobble and set now
+playing; if this key is ever replaced with a free one, those checks turn off.
 
 ## Duplicates
 
