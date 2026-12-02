@@ -1,7 +1,7 @@
 # Multi-Scrobbler
 
-Collects listening activity from Jellyfin and Navidrome on shamu and scrobbles it
-to Last.fm. Runs as a single container with a sqlite database, fronted by dora.
+Collects listening activity from Navidrome on shamu and scrobbles it to Last.fm.
+Runs as a single container with a sqlite database, fronted by dora.
 
 - Dashboard: <https://scrobble.orcachill.in> (built-in auth, user `admin`)
 - Internal: `100.114.67.239:9078` on Orkid's NetBird address
@@ -11,19 +11,22 @@ to Last.fm. Runs as a single container with a sqlite database, fronted by dora.
 The container runs as `65532:65532` (the image default) and the data directory is
 owned by the same ids.
 
-## Sources
+## Source
 
-Both sources talk to shamu over NetBird and only need the API, not the browser URL.
+Navidrome over the Subsonic API at `http://shamu.network.orcachill.in:4533`,
+authenticating as `max`. Navidrome answers with the OpenSubsonic Playback Report
+extension, so play position/state is accurate.
 
-- **Jellyfin**: `http://shamu.network.orcachill.in:8096` with an API key and the
-  username to track. `JELLYFIN_FRONTEND_URL_OVERRIDE=stream.orcachill.in` keeps
-  image and track links pointing at the public hostname.
-- **Navidrome**: Subsonic API on `http://shamu.network.orcachill.in:4533` with a
-  plain Navidrome username and password.
+The Subsonic source has no user filter configured, so an admin login sees the
+now-playing of **every** Navidrome user and forwards all of it to Last.fm. To
+limit it to one account, move the source into an all-in-one `config.json` and set
+`data.usersAllow`, since `usersAllow` is not available as an env variable.
+
+Jellyfin is deliberately not configured; no music is played from there.
 
 ## Last.fm client
 
-`LASTFM_API_KEY` and `LASTFM_SECRET` are the values Navidrome already uses
+`LASTFM_API_KEY` and `LASTFM_SECRET` are the values Navidrome used
 (`/home/max/server/data/cache/navidrome/config/navidrome.toml`). They are not
 picked up automatically because that file lives on shamu.
 
@@ -41,8 +44,6 @@ two things at the same account.
 Navidrome used to scrobble to Last.fm directly (`LastFM.Enabled = true` in
 `navidrome.toml`). That is off now so Multi-Scrobbler is the only writer. If it
 is turned back on, Navidrome plays will be scrobbled twice.
-
-Jellyfin has no Last.fm plugin installed.
 
 ## Auth
 
