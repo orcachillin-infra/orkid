@@ -4,6 +4,9 @@ services:
       context: .
     image: ics-caldav-sync:patched
     container_name: ics-caldav-sync
+    # Radicale only listens on the NetBird address, and a podman bridge
+    # container cannot reach a host address that way, so share the host netns.
+    network_mode: host
     restart: always
     env_file:
       - /etc/komodo/secrets/ics-caldav-sync.env
