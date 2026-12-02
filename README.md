@@ -15,6 +15,11 @@ Komodo-managed services running on Orkid.
 - `pelican` also runs Wings as a host service (`wings.service`) against a second, dedicated Docker engine, so Podman keeps `/var/run/docker.sock`. The node answers at `orkid.console.orcachill.in:8095` through dora and stores servers in `/var/lib/pelican/volumes`. See `pelican/README.md`.
 - `ics-caldav-sync`: mirrors the Kronos ESS work schedule (ICS) into the `max/work/shifts` collection on the local Radicale instance every 30 minutes. See `ics-caldav-sync/README.md`.
 - `prowlarr`: Prowlarr on the Orkid NetBird address, port 9696, with an internal FlareSolverr sidecar.
+- `continuuwuity`: Continuwuity Matrix homeserver for `thighhighs.gay` on the Orkid NetBird address, port 8448.
+- `mailflow`: MailFlow webmail, a Caddy frontend plus backend and PostgreSQL, on the Orkid NetBird address, port 3780. Fronted by `webmail.orcachill.in` on dora. See `mailflow/README.md`.
+- `pmtiles`: tileserver on the Orkid NetBird address, port 8090. Fronted by `tiles.orcachill.in` on dora. See `pmtiles/README.md`.
+- `radicale`: Radicale CalDAV/CardDAV on the Orkid NetBird address, port 5232. Fronted by `calendar.orcachill.in` on dora.
+- `vaultwarden`: Vaultwarden on the Orkid NetBird address, port 4990. Fronted by `vault.gart.sh` on dora.
 
 ## Runtime State
 
