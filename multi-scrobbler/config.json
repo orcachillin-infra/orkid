@@ -12,6 +12,16 @@
         "password": "[[SUBSONIC_PASSWORD]]",
         "usersAllow": ["max"]
       }
+    },
+    {
+      "type": "endpointlz",
+      "id": "pano",
+      "name": "Pano",
+      "enable": true,
+      "clients": ["lastfm"],
+      "data": {
+        "token": "[[PANO_TOKEN]]"
+      }
     }
   ],
   "clients": [

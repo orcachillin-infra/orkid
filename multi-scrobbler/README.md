@@ -1,7 +1,8 @@
 # Multi-Scrobbler
 
-Collects listening activity from Navidrome on shamu and scrobbles it to Last.fm.
-Runs as a single container with a sqlite database, fronted by dora.
+Collects listening activity from Navidrome on shamu and from Pano Scrobbler on
+Android, and scrobbles it to Last.fm. Runs as a single container with a sqlite
+database, fronted by dora.
 
 - Dashboard: <https://scrobble.orcachill.in> (built-in auth, user `admin`)
 - Internal: `100.114.67.239:9078` on Orkid's NetBird address
@@ -12,18 +13,36 @@ Runs as a single container with a sqlite database, fronted by dora.
 
 The container runs as `65532:65532` (the image default) and the data directory is
 owned by the same ids. `config.json` holds no secrets; it interpolates `[[VAR]]`
-values from the env file.
+values from the env file. Both sources scrobble to the `lastfm` client only.
 
-## Source
+## Sources
 
-Navidrome over the Subsonic API at `http://shamu.network.orcachill.in:4533`,
-authenticating as `max`. Navidrome answers with the OpenSubsonic Playback Report
-extension, so play position and state are accurate.
+### Navidrome
 
-`data.usersAllow` is `["max"]`, so only max's plays are scrobbled even though the
-admin login can see every user's now playing.
+Subsonic API at `http://shamu.network.orcachill.in:4533`, authenticating as
+`max`. Navidrome answers with the OpenSubsonic Playback Report extension, so play
+position and state are accurate. `data.usersAllow` is `["max"]`, so only max's
+plays are scrobbled even though the admin login can see every user's now
+playing.
 
 Jellyfin is deliberately not configured; no music is played from there.
+
+### Pano
+
+Listenbrainz endpoint (`endpointlz`) so the phone can push scrobbles to MS. The
+token is `PANO_TOKEN` in the env file and the ingress URL is
+`https://scrobble.orcachill.in/1/submit-listens`.
+
+In Pano: Settings -> ListenBrainz, enable it, set the custom server URL to
+`https://scrobble.orcachill.in` and the authentication token to the value of
+`PANO_TOKEN`. Disable Pano's own Last.fm account, otherwise the same play is
+scrobbled twice.
+
+A wrong or missing token gets `409 No Listenbrainz Endpoint Source matched this
+request`, which is how MS refuses unauthenticated ingress.
+
+If a Pano-reported play overlaps with Navidrome on the same phone, the Last.fm
+client's duplicate check discards the second copy.
 
 ## Last.fm client
 
