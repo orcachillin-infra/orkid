@@ -1,0 +1,18 @@
+services:
+  multi-scrobbler:
+    image: docker.io/foxxmd/multi-scrobbler:0.21.4@sha256:24a3047e6e34788e64bee652ee3a44dd17b13a2786c13e0a9cede96f54b3ac6d
+    container_name: multi-scrobbler
+    restart: always
+    # Image default user; the bind mounted config dir is owned by the same ids.
+    user: "65532:65532"
+    environment:
+      TZ: America/Los_Angeles
+      BASE_URL: https://scrobble.orcachill.in
+      ALLOWED_HOSTS: scrobble.orcachill.in
+      TRUST_PROXY: "true"
+    env_file:
+      - /etc/komodo/secrets/multi-scrobbler.env
+    ports:
+      - "100.114.67.239:9078:9078"
+    volumes:
+      - /var/lib/multi-scrobbler/config:/config

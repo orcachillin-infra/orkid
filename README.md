@@ -7,6 +7,7 @@ Komodo-managed services running on Orkid.
 - `aiostreams`: AIOStreams on the Orkid NetBird address, port 3600.
 - `backrest`: Restic backup orchestration on the Orkid NetBird address, port 9898.
 - `monitoring`: Grafana, Prometheus, and Orkid's node exporter on NetBird-only ports 3100, 9090, and 9100.
+- `multi-scrobbler`: Multi-Scrobbler on the Orkid NetBird address, port 9078, watching Jellyfin and Navidrome on shamu and scrobbling to Last.fm. Fronted by `scrobble.orcachill.in` on dora. See `multi-scrobbler/README.md`.
 - `crashy`: self-hosted crashy.net rebuild, a Ktor server plus MinIO, on the Orkid NetBird address, port 8081, with its S3 API on port 9000. Fronted by `crashy.orcachill.in` and `us-west.s3.orcachill.in` on dora. See `crashy/README.md`.
 - `forgejo`: Forgejo git hosting on the Orkid NetBird address, ports 3000 (web) and 2222 (ssh).
 - `forgejo-runner`: Actions runner for the Forgejo instance, shares the host docker socket.
@@ -40,5 +41,7 @@ Runtime data and secrets are deliberately kept outside this repository:
 - Crashy credentials: `/etc/komodo/secrets/crashy.env`
 - Forgejo data: `/var/lib/forgejo`
 - ICS to CalDAV sync environment (Kronos URL and Radicale credentials): `/etc/komodo/secrets/ics-caldav-sync.env`
+- Multi-Scrobbler data (sqlite db, logs): `/var/lib/multi-scrobbler/config`
+- Multi-Scrobbler environment (admin password, source/client credentials): `/etc/komodo/secrets/multi-scrobbler.env`
 
-The AIOStreams environment file must be mode `600` and owned by root. Public ports are bound only to Orkid's NetBird address.
+The AIOStreams environment file must be mode `600` and owned by root. The same goes for the Multi-Scrobbler environment file. Public ports are bound only to Orkid's NetBird address.
