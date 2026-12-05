@@ -5,7 +5,7 @@
       "id": "navidrome",
       "name": "Navidrome",
       "enable": true,
-      "clients": ["lastfm"],
+      "clients": ["lastfm", "listenbrainz"],
       "data": {
         "url": "http://shamu.network.orcachill.in:4533",
         "user": "max",
@@ -18,7 +18,7 @@
       "id": "pano",
       "name": "Pano",
       "enable": true,
-      "clients": ["lastfm"],
+      "clients": ["lastfm", "listenbrainz"],
       "data": {
         "token": "[[PANO_TOKEN]]"
       }
@@ -33,6 +33,16 @@
       "data": {
         "apiKey": "[[LASTFM_API_KEY]]",
         "secret": "[[LASTFM_SECRET]]"
+      }
+    },
+    {
+      "type": "listenbrainz",
+      "id": "listenbrainz",
+      "name": "ListenBrainz",
+      "enable": true,
+      "data": {
+        "token": "[[LBZ_TOKEN]]",
+        "username": "orcachillin"
       }
     }
   ]

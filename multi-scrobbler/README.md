@@ -1,7 +1,7 @@
 # Multi-Scrobbler
 
 Collects listening activity from Navidrome on shamu and from Pano Scrobbler on
-Android, and scrobbles it to Last.fm. Runs as a single container with a sqlite
+Android, and scrobbles it to Last.fm and ListenBrainz. Runs as a single container with a sqlite
 database, fronted by dora.
 
 - Dashboard: <https://scrobble.orcachill.in> (built-in auth, user `admin`)
@@ -13,7 +13,7 @@ database, fronted by dora.
 
 The container runs as `65532:65532` (the image default) and the data directory is
 owned by the same ids. `config.json` holds no secrets; it interpolates `[[VAR]]`
-values from the env file. Both sources scrobble to the `lastfm` client only.
+values from the env file. Both sources scrobble to both clients.
 
 ## Sources
 
@@ -58,6 +58,27 @@ redirects through `https://scrobble.orcachill.in/lastfm/callback`.
 The key can read scrobble history, so Last.fm-side duplicate checks work. Since
 December 1st 2026 free (non-Pro) Last.fm API keys can only scrobble and set now
 playing; if this key is ever replaced with a free one, those checks turn off.
+
+## ListenBrainz client
+
+Second client on both sources. The user token is `LBZ_TOKEN` in the env file for
+the ListenBrainz user `orcachillin`. Unlike Last.fm there is no session file to
+renew, the user token in `config.json` is the whole credential.
+
+It exists for discovery, not for stats. ListenBrainz turns the scrobbles we send
+here into daily jams / weekly jams / weekly exploration, and the
+`listenbrainz-daily-playlist` plugin in Navidrome on shamu copies those in as
+real playlists at 08:00. Two things have to be true over there for that to give
+you anything:
+
+- ListenBrainz must have history. A fresh account starts at zero listens and the
+  recommendations are worthless, so import the Last.fm history once from
+  listenbrainz.org/settings/import.
+- The account has to follow `troi-bot` on ListenBrainz. Following it is what
+  makes the playlists get generated at all.
+
+The plugin config in Navidrome carries the same token (rate limits) and the
+ListenBrainz username, so it does not need to be re-entered in the UI.
 
 ## Duplicates
 
