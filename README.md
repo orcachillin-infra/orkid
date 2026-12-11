@@ -9,7 +9,7 @@ Komodo-managed services running on Orkid.
 - `monitoring`: Grafana, Prometheus, and Orkid's node exporter on NetBird-only ports 3100, 9090, and 9100.
 - `multi-scrobbler`: Multi-Scrobbler on the Orkid NetBird address, port 9078, watching Navidrome on shamu and scrobbling to Last.fm. Fronted by `scrobble.orcachill.in` on dora. See `multi-scrobbler/README.md`.
 - `crashy`: self-hosted crashy.net rebuild, a Ktor server plus MinIO, on the Orkid NetBird address, port 8081, with its S3 API on port 9000. Fronted by `crashy.orcachill.in` and `us-west.s3.orcachill.in` on dora. See `crashy/README.md`.
-- `excalidraw`: Excalidraw whiteboard on the Orkid NetBird address, port 8091. Fronted by `draw.orcachill.in` on dora. Built from an upstream master checkout in `/var/lib/excalidraw/src`; update by pulling that checkout and rebuilding the image. See `excalidraw/README.md`.
+- `excaliself`: Excaliself (self-hosted Excalidraw with accounts, folders, search, and live collaboration) plus its own PostgreSQL, on the Orkid NetBird address, port 8091. Fronted by `draw.orcachill.in` on dora. First visit to `/setup` creates the admin account. See `excaliself/README.md`.
 - `forgejo`: Forgejo git hosting on the Orkid NetBird address, ports 3000 (web) and 2222 (ssh).
 - `forgejo-runner`: Actions runner for the Forgejo instance, shares the host docker socket.
 - `pelican`: Pelican game server panel on the Orkid NetBird address, port 8100, with its own PostgreSQL and Redis. Fronted by `panel.orcachill.in` on dora.
@@ -44,7 +44,9 @@ Runtime data and secrets are deliberately kept outside this repository:
 - Crashy crash log cache: `/var/lib/crashy/data`
 - Crashy S3 data: `/var/lib/crashy/minio`
 - Crashy source checkout: `/var/lib/crashy/src`
-- Excalidraw source checkout: `/var/lib/excalidraw/src`
+- Excaliself Postgres data: `/var/lib/excaliself/database`
+- Excaliself app environment (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BASE_URL`): `/etc/komodo/secrets/excaliself.env`
+- Excaliself database credentials: `/etc/komodo/secrets/excaliself-db.env`
 - Crashy credentials: `/etc/komodo/secrets/crashy.env`
 - Forgejo data: `/var/lib/forgejo`
 - ICS to CalDAV sync environment (Kronos URL and Radicale credentials): `/etc/komodo/secrets/ics-caldav-sync.env`

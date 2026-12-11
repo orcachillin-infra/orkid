@@ -1,0 +1,26 @@
+services:
+  excaliself:
+    image: ghcr.io/maciekzygmunt/excaliself@sha256:02ad7eb087a8481c029bfa604e0e592a97c25b6bc54a265d9c488423f975a947
+    container_name: excaliself
+    restart: always
+    env_file:
+      - /etc/komodo/secrets/excaliself.env
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "100.114.67.239:8091:3000"
+
+  db:
+    image: docker.io/library/postgres@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+    container_name: excaliself-database
+    restart: always
+    env_file:
+      - /etc/komodo/secrets/excaliself-db.env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U excaliself -d excaliself"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - /var/lib/excaliself/database:/var/lib/postgresql/data
