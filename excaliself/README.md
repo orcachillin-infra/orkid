@@ -33,5 +33,9 @@ Wired to authentik at `id.orcachill.in` (application `excaliself`, provider
 the `users` group). Redirect URI: `https://draw.orcachill.in/api/auth/callback/oidc`.
 The OIDC client credentials live in `/etc/komodo/secrets/excaliself.env`
 (`OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_NAME`).
-`SSO_ALLOWED_DOMAINS` is intentionally unset: any authentik user in the
-`users` group gets an account on first sign-in.
+`SSO_ALLOWED_DOMAINS=orcachill.in`: excaliself only auto-creates accounts
+for allowed domains (unset means SSO signs in existing members only).
+The authentik `users` group binding is the actual access gate.
+Also note the provider uses a dedicated email scope mapping that sends
+`email_verified: true` (the house default sends `false`, which excaliself
+refuses for account linking).
