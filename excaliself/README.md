@@ -25,3 +25,13 @@ plain Excalidraw stack that used to live here.
 Bump the image digest in `compose.yml`
 (`docker pull ghcr.io/maciekzygmunt/excaliself:latest` and copy the digest),
 commit, then redeploy the stack in Komodo.
+
+## Single sign-on
+
+Wired to authentik at `id.orcachill.in` (application `excaliself`, provider
+"Provider for excaliself", confidential client, per-provider issuer, bound to
+the `users` group). Redirect URI: `https://draw.orcachill.in/api/auth/callback/oidc`.
+The OIDC client credentials live in `/etc/komodo/secrets/excaliself.env`
+(`OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_NAME`).
+`SSO_ALLOWED_DOMAINS` is intentionally unset: any authentik user in the
+`users` group gets an account on first sign-in.
