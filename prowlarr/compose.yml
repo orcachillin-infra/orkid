@@ -18,3 +18,5 @@ services:
     restart: always
     environment:
       TZ: America/Pacific
+    ports:
+      - "100.114.67.239:8191:8191"
