@@ -1,0 +1,26 @@
+services:
+  searxng:
+    image: docker.io/searxng/searxng@sha256:2c7656ab9a5f6d50783c9345174d126c070de859ac784045b603b90db7effcd0
+    container_name: searxng
+    restart: always
+    env_file:
+      - /etc/komodo/secrets/searxng.env
+    ports:
+      - "100.114.67.239:8085:8080"
+    volumes:
+      - ./settings.yml:/etc/searxng/settings.yml:ro
+    depends_on:
+      valkey:
+        condition: service_healthy
+
+  valkey:
+    image: docker.io/valkey/valkey@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91
+    container_name: searxng-valkey
+    restart: always
+    volumes:
+      - /var/lib/searxng/valkey:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

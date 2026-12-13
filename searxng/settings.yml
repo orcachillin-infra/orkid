@@ -1,0 +1,19 @@
+use_default_settings: true
+
+general:
+  instance_name: "SearXNG"
+
+search:
+  formats:
+    - html
+    - json
+
+server:
+  # secret_key comes from SEARXNG_SECRET (/etc/komodo/secrets/searxng.env)
+  # base_url comes from SEARXNG_BASE_URL
+  # limiter stays off: personal instance, and all traffic arrives from dora
+  limiter: false
+  image_proxy: true
+
+valkey:
+  url: valkey://valkey:6379/0
