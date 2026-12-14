@@ -1,0 +1,33 @@
+services:
+  bot:
+    build:
+      # built from a checkout of the bot repo, so a rebuild always reflects the
+      # code on disk. clone/update it with:
+      #   git -C /var/lib/empero-bot/src pull
+      context: /var/lib/empero-bot/src
+      dockerfile: Dockerfile
+    image: empero-bot:latest
+    container_name: empero-bot
+    restart: always
+    env_file:
+      - /etc/komodo/secrets/empero-bot.env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # the bot writes its non-secret settings here on first run
+      - /var/lib/empero-bot/config/config.json:/app/config.json
+
+  db:
+    image: docker.io/library/postgres:17-alpine
+    container_name: empero-bot-database
+    restart: always
+    env_file:
+      - /etc/komodo/secrets/empero-bot-db.env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U empero_bot -d empero_bot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - /var/lib/empero-bot/database:/var/lib/postgresql/data

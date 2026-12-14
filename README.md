@@ -10,6 +10,7 @@ Komodo-managed services running on Orkid.
 - `multi-scrobbler`: Multi-Scrobbler on the Orkid NetBird address, port 9078, watching Navidrome on shamu and scrobbling to Last.fm. Fronted by `scrobble.orcachill.in` on dora. See `multi-scrobbler/README.md`.
 - `crashy`: self-hosted crashy.net rebuild, a Ktor server plus MinIO, on the Orkid NetBird address, port 8081, with its S3 API on port 9000. Fronted by `crashy.orcachill.in` and `us-west.s3.orcachill.in` on dora. See `crashy/README.md`.
 - `excaliself`: Excaliself (self-hosted Excalidraw with accounts, folders, search, and live collaboration) plus its own PostgreSQL, on the Orkid NetBird address, port 8091. Fronted by `draw.orcachill.in` on dora. First visit to `/setup` creates the admin account. See `excaliself/README.md`.
+- `empero-bot`: the Discord bot from `git.empero.org/maxine/bot`, a fork of `orcachillin/nova`, plus its own PostgreSQL 17. Built from a checkout at `/var/lib/empero-bot/src`. No published ports; it is an outbound-only gateway client and registers its commands to one guild. Separate application from the older `nova` container. See `empero-bot/README.md`.
 - `forgejo`: Forgejo git hosting on the Orkid NetBird address, ports 3000 (web) and 2222 (ssh).
 - `forgejo-runner`: Actions runner for the Forgejo instance, shares the host docker socket.
 - `pelican`: Pelican game server panel on the Orkid NetBird address, port 8100, with its own PostgreSQL and Redis. Fronted by `panel.orcachill.in` on dora.
@@ -48,6 +49,11 @@ Runtime data and secrets are deliberately kept outside this repository:
 - Excaliself app environment (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BASE_URL`): `/etc/komodo/secrets/excaliself.env`
 - Excaliself database credentials: `/etc/komodo/secrets/excaliself-db.env`
 - Crashy credentials: `/etc/komodo/secrets/crashy.env`
+- Empero bot Postgres data: `/var/lib/empero-bot/database`
+- Empero bot source checkout: `/var/lib/empero-bot/src`
+- Empero bot settings: `/var/lib/empero-bot/config/config.json`
+- Empero bot environment (Discord token, database credentials): `/etc/komodo/secrets/empero-bot.env`
+- Empero bot database credentials: `/etc/komodo/secrets/empero-bot-db.env`
 - Forgejo data: `/var/lib/forgejo`
 - ICS to CalDAV sync environment (Kronos URL and Radicale credentials): `/etc/komodo/secrets/ics-caldav-sync.env`
 - Multi-Scrobbler data (sqlite db, logs): `/var/lib/multi-scrobbler/config`
